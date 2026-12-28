@@ -1,0 +1,447 @@
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 46px 24px 22px;
+    background:
+        radial-gradient(circle at 14% 44%, rgba(168, 108, 52, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 52%, rgba(196, 134, 68, 0.22), transparent 34%),
+        linear-gradient(180deg, rgba(16, 8, 4, 0) 70%, rgba(58, 32, 14, 0.34) 86%, rgba(14, 7, 3, 0.92) 100%),
+        linear-gradient(135deg, #100804 0%, #1c1009 48%, #110804 100%);
+    border-top: 1px solid rgba(206, 162, 102, 0.3);
+    color: #e4d6c5;
+}
+
+.site-footer p {
+    margin-bottom: 0;
+}
+
+.footer-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.72fr 1.48fr;
+    gap: 34px;
+    align-items: start;
+}
+
+/* 1. Identidade da cafeteria */
+.footer-identidade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-logo-composto {
+    display: inline-block;
+    width: min(245px, 100%);
+    margin-bottom: 10px;
+    text-decoration: none;
+    transition: transform 0.28s ease;
+}
+
+.footer-logo-composto:hover {
+    transform: translateY(-2px);
+}
+
+.footer-logo-oficial {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, #000 66%, transparent 100%);
+    mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, #000 66%, transparent 100%);
+}
+
+.footer-descricao {
+    max-width: 280px;
+    color: #dccbb6;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+/* Divisórias verticais sutis */
+.footer-navegacao,
+.footer-contato-area {
+    position: relative;
+    padding-left: 30px;
+}
+
+.footer-navegacao::before,
+.footer-contato-area::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8%;
+    bottom: 8%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(206, 162, 102, 0.34), transparent);
+}
+
+/* Títulos das seções */
+.footer-cabecalho-coluna {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(206, 162, 102, 0.28);
+    min-width: 175px;
+}
+
+.footer-icone-grao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d7ac72, #8f5f2e);
+    color: #1a0e07;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.footer-titulo-serif {
+    margin: 0;
+    color: #f6eadb;
+    font-family: var(--fonte-titulo);
+    font-size: 1.28rem;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* 2. Navegação */
+.footer-nav-lista {
+    list-style: none;
+    display: grid;
+    gap: 11px;
+}
+
+.footer-nav-lista a {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #e6d7c5;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.footer-nav-lista a svg {
+    width: 17px;
+    height: 17px;
+    color: #c9995d;
+    flex-shrink: 0;
+    transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.footer-nav-lista a:hover,
+.footer-nav-lista a:focus-visible {
+    color: #e7be89;
+    transform: translateX(4px);
+}
+
+.footer-nav-lista a:hover svg,
+.footer-nav-lista a:focus-visible svg {
+    color: #f0cb98;
+    transform: scale(1.06);
+}
+
+/* 3. Contato e Ilustração */
+.footer-contato-area {
+    display: grid;
+    grid-template-columns: minmax(210px, 1fr) auto;
+    gap: 18px;
+    align-items: start;
+}
+
+/* Mantém a xícara centralizada sem deslocar o título Contato */
+.footer-contato-info {
+    align-self: start;
+}
+
+.footer-ilustracao-cafe {
+    align-self: center;
+}
+
+.footer-contato-lista {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin: 0 0 14px;
+    padding: 0;
+}
+
+.footer-contato-lista li {
+    margin: 0;
+    padding: 0;
+}
+
+.footer-contato-link {
+    display: inline-grid;
+    grid-template-columns: 18px auto;
+    align-items: center;
+    gap: 11px;
+    color: #f0e4d4;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.footer-contato-link svg,
+.footer-horarios svg,
+.footer-horarios-icone {
+    display: block;
+    width: 18px;
+    height: 18px;
+    color: #c9995d;
+    flex-shrink: 0;
+}
+
+.footer-contato-link:hover,
+.footer-contato-link:focus-visible {
+    color: #e7be89;
+    transform: translateX(3px);
+}
+
+.footer-horarios {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: start;
+    gap: 11px;
+    color: #cbb9a4;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.footer-horarios svg,
+.footer-horarios-icone {
+    margin-top: 2px;
+}
+
+
+.footer-horarios strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #efe1cf;
+    font-weight: 600;
+}
+
+.footer-horarios p+p {
+    margin-top: 2px;
+}
+
+/* Ilustração da xícara com vapor e grãos */
+.footer-ilustracao-cafe {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 235px;
+    height: 196px;
+}
+
+.footer-ilustracao-cafe::before {
+    content: "";
+    position: absolute;
+    inset: 14px 12px 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(208, 142, 72, 0.24) 0%, rgba(121, 82, 56, 0.08) 52%, transparent 74%);
+    pointer-events: none;
+}
+
+.footer-xicara-svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.footer-vapor-1,
+.footer-vapor-2 {
+    animation: footerVaporSubindo 4.8s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+.footer-vapor-2 {
+    animation-delay: -2.2s;
+}
+
+@keyframes footerVaporSubindo {
+
+    0%,
+    100% {
+        opacity: 0.42;
+        transform: translateY(0) scaleX(1);
+    }
+
+    50% {
+        opacity: 0.78;
+        transform: translateY(-5px) scaleX(1.04);
+    }
+}
+
+/* Decoração discreta de grãos no canto inferior esquerdo */
+.footer-decoracao-esquerda {
+    position: absolute;
+    left: 14px;
+    bottom: 8px;
+    z-index: 1;
+    width: 126px;
+    height: 68px;
+    pointer-events: none;
+    opacity: 0.82;
+}
+
+/* Barra inferior com divisor e grão central */
+.footer-inferior {
+    position: relative;
+    margin-top: 26px;
+    padding-top: 18px;
+    text-align: center;
+    color: #bba994;
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+}
+
+.footer-inferior-divisor {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.footer-inferior-divisor::before {
+    content: "";
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(206, 162, 102, 0.36) 22%, rgba(206, 162, 102, 0.36) 78%, transparent);
+}
+
+.footer-divisor-grao {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 22px;
+    background: #140a05;
+    color: #c9995d;
+}
+
+/* Tablet */
+@media screen and (max-width: 1080px) {
+    .footer-grid {
+        grid-template-columns: 1fr 0.75fr 1.15fr;
+        gap: 24px;
+    }
+
+    .footer-navegacao,
+    .footer-contato-area {
+        padding-left: 22px;
+    }
+
+    .footer-contato-area {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .footer-ilustracao-cafe {
+        width: 180px;
+        height: 150px;
+        margin: 0 auto;
+    }
+
+    .footer-decoracao-esquerda {
+        display: none;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 760px) {
+    .site-footer {
+        padding: 32px 20px 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .footer-identidade,
+    .footer-navegacao {
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(206, 162, 102, 0.16);
+    }
+
+    .footer-navegacao,
+    .footer-contato-area {
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .footer-navegacao::before,
+    .footer-contato-area::before {
+        display: none;
+    }
+
+    .footer-cabecalho-coluna {
+        justify-content: center;
+    }
+
+    .footer-nav-lista {
+        grid-template-columns: repeat(2, minmax(0, auto));
+        justify-content: center;
+        gap: 12px 28px;
+    }
+
+    .footer-contato-info {
+        display: grid;
+        justify-items: start;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        text-align: left;
+    }
+
+    .footer-contato-info .footer-cabecalho-coluna {
+        justify-self: center;
+    }
+
+    .footer-contato-lista {
+        justify-items: start;
+    }
+
+    .footer-horarios {
+        justify-content: start;
+        text-align: left;
+    }
+
+    .footer-ilustracao-cafe {
+        width: 186px;
+        height: 155px;
+        margin: 4px auto 0;
+    }
+
+    .footer-inferior {
+        margin-top: 18px;
+        padding-top: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-vapor-1,
+    .footer-vapor-2 {
+        animation: none;
+    }
+}

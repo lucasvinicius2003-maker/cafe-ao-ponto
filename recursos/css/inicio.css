@@ -1,0 +1,293 @@
+.banner-carousel {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin: -18px -50vw 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(54, 51, 54, 0.4), rgba(54, 51, 54, 0)), var(--chumbo);
+}
+
+.carousel-item {
+    position: relative;
+    transition: transform 0.35s ease-in-out;
+}
+
+.carousel-item.active {
+    display: block;
+}
+
+.carousel-imagem {
+    width: 100%;
+    height: clamp(430px, 68vh, 660px);
+    object-fit: cover;
+    filter: brightness(0.64) saturate(1.04) contrast(1.02);
+}
+
+.carousel-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(circle at 18% 48%, rgba(121, 82, 56, 0.28), transparent 34%), linear-gradient(105deg, rgba(54, 51, 54, 0.9) 0%, rgba(54, 51, 54, 0.58) 42%, rgba(54, 51, 54, 0.12) 76%), linear-gradient(0deg, rgba(54, 51, 54, 0.74) 0%, rgba(54, 51, 54, 0.08) 48%, rgba(54, 51, 54, 0.38) 100%);
+}
+
+.carousel-item::after {
+    content: "";
+    position: absolute;
+    inset: 18px 24px 74px;
+    z-index: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.carousel-caption {
+    position: absolute;
+    top: 50%;
+    bottom: auto;
+    left: max(6%, calc((100vw - 1180px) / 2 + 24px));
+    z-index: 3;
+    width: min(90%, 620px);
+    transform: translateY(-50%);
+    text-align: left;
+    text-shadow: 0 3px 24px rgba(0, 0, 0, 0.45);
+}
+
+.carousel-caption::before {
+    content: "Café ao Ponto";
+    display: inline-flex;
+    margin-bottom: 14px;
+    padding: 7px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--branco);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+}
+
+.carousel-caption h1 {
+    color: var(--branco);
+    font-size: clamp(2.35rem, 4.6vw, 4.55rem);
+    margin-bottom: 16px;
+}
+
+.titulo-destaque {
+    color: #d2b99f;
+    font-style: italic;
+}
+
+.carousel-caption p {
+    max-width: 500px;
+    margin-bottom: 24px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(0.95rem, 1.4vw, 1.06rem);
+}
+
+.carousel-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.carousel-indicators [data-bs-target] {
+    width: 9px !important;
+    height: 9px !important;
+    margin: 0 5px !important;
+    border: 1px solid rgba(255, 255, 255, 0.62) !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.28) !important;
+    opacity: 1 !important;
+}
+
+.carousel-indicators .active {
+    width: 30px !important;
+    background: var(--branco) !important;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    z-index: 4;
+    top: 50%;
+    bottom: auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(54, 51, 54, 0.36);
+    opacity: 0.9;
+    transform: translateY(-50%);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+.carousel-control-prev {
+    left: 22px;
+}
+
+.carousel-control-next {
+    right: 22px;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background: rgba(121, 82, 56, 0.78);
+    opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 18px;
+    height: 18px;
+    filter: invert(1);
+}
+
+.home-secao {
+    padding: 72px 0;
+}
+
+.destaques-grade,
+.beneficios-grade,
+.produtos-grade,
+.depoimentos-grade {
+    display: grid;
+    gap: 24px;
+}
+
+.destaques-grade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.beneficios-grade,
+.depoimentos-grade,
+.produtos-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.destaque-item,
+.beneficio-item,
+.produto-home,
+.depoimento-card {
+    overflow: hidden;
+    background: rgba(82, 82, 84, 0.72);
+    border: 1px solid rgba(174, 167, 163, 0.12);
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.destaque-item:hover,
+.beneficio-item:hover,
+.produto-home:hover,
+.depoimento-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(121, 82, 56, 0.55);
+}
+
+.destaque-item img,
+.produto-home img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.destaque-conteudo,
+.produto-home-conteudo,
+.beneficio-item,
+.depoimento-card {
+    padding: 24px;
+}
+
+.destaque-item h3,
+.beneficio-item h3,
+.produto-home h3,
+.depoimento-card strong {
+    color: var(--branco);
+    margin-bottom: 10px;
+}
+
+.beneficio-icone {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: rgba(121, 82, 56, 0.18);
+    color: var(--cafe);
+}
+
+.beneficio-icone svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+.produto-preco {
+    display: block;
+    margin-top: 14px;
+    color: var(--cafe);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.depoimento-card p {
+    margin-bottom: 18px;
+    font-style: italic;
+}
+
+.cta-home {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 32px;
+    align-items: center;
+    padding: 40px;
+    border-radius: var(--raio);
+    background: linear-gradient(135deg, rgba(121, 82, 56, 0.9), rgba(82, 82, 84, 0.9));
+    box-shadow: var(--sombra);
+}
+
+.cta-home h2 {
+    color: var(--branco);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.cta-home .rotulo-secao {
+    color: #d2b99f;
+}
+
+.cta-home-logo {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: var(--sombra-suave);
+}
+
+.cta-home > img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: var(--raio-card);
+}

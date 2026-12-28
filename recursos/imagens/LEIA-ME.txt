@@ -1,0 +1,16 @@
+CAFÉ AO PONTO — ÍCONES DA TELA DE LOGIN
+
+Copie estes três arquivos para:
+C:\xampp82\htdocs\cafe-ao-ponto-corrigido\recursos\imagens\
+
+Arquivos:
+- google-logo.png
+- apple-logo.png
+- coffee-vending-machine.svg
+
+No arquivo autenticacao/entrar.php, use estes caminhos:
+../recursos/imagens/google-logo.png
+../recursos/imagens/apple-logo.png
+../recursos/imagens/coffee-vending-machine.svg
+
+Ajustes de HTML e CSS estão nas instruções da conversa.

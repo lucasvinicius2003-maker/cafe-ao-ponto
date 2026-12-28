@@ -1,0 +1,52 @@
+# ---------- Segredos e configuração local (NUNCA publicar) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+credenciais*
+segredos*
+secrets*
+
+# ---------- Logs, temporários e backups ----------
+logs/*
+!logs/.gitkeep
+!logs/.htaccess
+*.log
+*.tmp
+*.bak
+*.backup
+*.old
+*.orig
+*.swp
+backup*/
+backups/
+*.zip
+*.tar
+*.tar.gz
+*.sql.gz
+dump*.sql
+tmp/
+temp/
+
+# ---------- Dados locais / privados ----------
+uploads/
+dados_locais/
+privado/
+
+# ---------- Sistema operacional e editores ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.sublime-*
+
+# ---------- Dependências (não usadas hoje; por segurança) ----------
+node_modules/
+vendor/
+# ---------- Documentação interna e confidencial ----------
+docs/lgpd-pending-information.md
+docs/security-report.md

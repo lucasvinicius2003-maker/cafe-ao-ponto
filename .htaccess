@@ -1,0 +1,38 @@
+# ============================================================================
+# Café ao Ponto — proteção do Apache (XAMPP). Requer AllowOverride All no
+# diretório do projeto (padrão do XAMPP em htdocs) e os módulos mod_headers e mod_authz_core.
+# ============================================================================
+
+# Não lista o conteúdo de pastas e não mostra a versão do servidor.
+Options -Indexes
+ServerSignature Off
+
+# Cabeçalhos de segurança para TODOS os arquivos (inclusive CSS/JS/imagens).
+# "Header set" (sem "always") SUBSTITUI o mesmo cabeçalho enviado pelo PHP, evitando duplicidade
+# (valores duplicados como "DENY, DENY" podem ser ignorados pelos navegadores).
+# A Content-Security-Policy e o HSTS são enviados só pelo PHP (configuracao/seguranca.php).
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(self), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+    Header always unset X-Powered-By
+</IfModule>
+
+# Nunca mostrar erros do PHP ao visitante (o PHP também trata isso em seguranca.php).
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag expose_php Off
+</IfModule>
+
+# Arquivos que NÃO devem ser baixados pelo navegador: ambiente, banco, documentação,
+# mapas de código, logs, backups, arquivos de configuração e do Git.
+<FilesMatch "(^\.(?!well-known)|\.(env|sql|md|map|log|sh|bak|old|orig|swp|dist|example|lock|ini|cfg|yml|yaml)$|^(composer|package)(-lock)?\.json$|^(LICENSE|SECURITY)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

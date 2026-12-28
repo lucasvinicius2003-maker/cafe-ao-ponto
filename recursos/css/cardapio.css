@@ -1,0 +1,109 @@
+.pagina-cardapio {
+    padding: 78px 0 90px;
+}
+
+.cardapio-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 38px;
+}
+
+.cardapio-tab {
+    padding: 12px 20px;
+    border: 1px solid rgba(174, 167, 163, 0.18);
+    border-radius: 999px;
+    color: var(--bege);
+    text-decoration: none;
+    font-weight: 700;
+    background: rgba(82, 82, 84, 0.44);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.cardapio-tab:hover,
+.cardapio-tab:focus-visible {
+    background: var(--cafe);
+    color: var(--branco);
+    transform: translateY(-2px);
+}
+
+.cardapio-categoria {
+    scroll-margin-top: 150px;
+    margin-bottom: 62px;
+}
+
+.cardapio-categoria-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    color: var(--branco);
+    font-size: clamp(1.7rem, 2.2vw, 2.2rem);
+}
+
+.cardapio-categoria-titulo svg {
+    width: 30px;
+    height: 30px;
+    stroke: var(--cafe);
+    fill: none;
+    stroke-width: 1.8;
+}
+
+.cardapio-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+#cardapio article {
+    overflow: hidden;
+    background: rgba(82, 82, 84, 0.74);
+    border: 1px solid rgba(174, 167, 163, 0.12);
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra-suave);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.48s ease, transform 0.32s ease, border-color 0.25s ease;
+}
+
+#cardapio article.cartao-visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#cardapio article:hover {
+    transform: translateY(-6px);
+    border-color: rgba(121, 82, 56, 0.52);
+}
+
+#cardapio img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+#cardapio article h3,
+#cardapio article p {
+    padding: 24px 24px 0;
+}
+
+#cardapio article h3 {
+    margin-top: 18px;
+    margin-bottom: 12px;
+    color: var(--branco);
+    font-size: 1.28rem;
+}
+
+#cardapio article p {
+    color: var(--bege);
+    line-height: 1.7;
+}
+
+#cardapio article p:last-child {
+    padding-bottom: 24px;
+    margin-top: 16px;
+    color: var(--cafe);
+    font-size: 1.15rem;
+    font-weight: 800;
+}

@@ -1,0 +1,661 @@
+.contato-secao,
+.enviar-secao {
+    padding: 68px 0 86px;
+}
+
+.contato-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 32px;
+    align-items: stretch;
+}
+
+.contato-card,
+.contato-info,
+.enviar-resumo {
+    background: rgba(82, 82, 84, 0.74);
+    border: 1px solid rgba(174, 167, 163, 0.12);
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra-suave);
+}
+
+.contato-card {
+    padding: 30px;
+}
+
+.contato-card h2,
+.enviar-titulo {
+    color: var(--branco);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.contato-subtitulo,
+.enviar-subtitulo {
+    margin: 12px 0 26px;
+    color: var(--bege);
+}
+
+.contato-form {
+    display: grid;
+    gap: 14px;
+}
+
+.contato-form label {
+    color: var(--branco);
+    font-weight: 700;
+}
+
+.contato-form input[type="text"],
+.contato-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(174, 167, 163, 0.22);
+    border-radius: 12px;
+    background: rgba(54, 51, 54, 0.72);
+    color: var(--branco);
+    font-family: inherit;
+}
+
+.contato-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.contato-form input:focus,
+.contato-form textarea:focus {
+    outline: none;
+    border-color: var(--cafe);
+    box-shadow: 0 0 0 3px rgba(121, 82, 56, 0.18);
+}
+
+.contato-form input[type="submit"] {
+    justify-self: start;
+    min-height: 46px;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--cafe);
+    color: var(--branco);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.contato-info {
+    overflow: hidden;
+}
+
+.contato-info img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.contato-info-corpo {
+    padding: 26px;
+}
+
+.contato-info h3 {
+    color: var(--branco);
+    margin-bottom: 12px;
+}
+
+.contato-info p {
+    margin-bottom: 8px;
+}
+
+.contato-mapa {
+    width: 100%;
+    height: 230px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: var(--raio-card);
+    filter: grayscale(0.45) contrast(1.05);
+}
+
+.contato-aviso-demo {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: var(--raio-card);
+    border: 1px solid rgba(174, 167, 163, 0.18);
+    background: rgba(54, 51, 54, 0.55);
+    color: var(--bege);
+    font-size: 0.9rem;
+}
+
+.enviar-secao {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.enviar-resumo {
+    padding: 26px;
+    margin: 28px 0;
+    text-align: left;
+}
+
+.enviar-mensagem {
+    margin-top: 10px;
+    padding: 16px;
+    border-left: 4px solid var(--cafe);
+    border-radius: 8px;
+    background: rgba(54, 51, 54, 0.62);
+    white-space: pre-wrap;
+}
+
+
+/* ==========================================================================
+   Seletor de localização — MapLibre GL JS + OpenFreeMap (painel urbano 3D)
+   Paleta: preto #080807 · preto 2 #12100F · bronze #A66B3F · cobre #D69A62
+           dourado #E7B77B · verde de confirmação #66D6A2
+   ========================================================================== */
+.contato-localizacao-legenda {
+    margin: 0 0 10px;
+    color: var(--bege);
+    font-size: 0.9rem;
+}
+
+.seletor-localizacao {
+    container-type: inline-size;
+    margin-top: 18px;
+    padding: 14px;
+    border: 1px solid rgba(214, 154, 98, 0.38);
+    border-radius: 26px;
+    background: linear-gradient(180deg, #14110f 0%, #080807 100%);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(231, 183, 123, 0.14);
+}
+
+/* Cabeçalho: ícone bronze · títulos · estado */
+.seletor-localizacao-cabecalho {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin-bottom: 14px;
+}
+
+/* .contato-info img (foto da cafeteria) tem width:100% e height:260px;
+   o seletor mais específico abaixo impede que ela estique o ícone. */
+.contato-info .seletor-localizacao-icone {
+    flex: none;
+    width: 34px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+}
+
+/* Os títulos ocupam a linha toda (menos o ícone): o estado vai sempre para a
+   linha de baixo, assim o texto do estado nunca muda a altura do cabeçalho
+   nem desloca o mapa. */
+.seletor-localizacao-titulos {
+    flex: 1 1 calc(100% - 52px);
+    min-width: 0;
+}
+
+.seletor-localizacao-etiqueta {
+    display: block;
+    margin-bottom: 3px;
+    color: #c8885a;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+.seletor-localizacao h4 {
+    color: #f6ece0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.seletor-localizacao-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    margin-left: 48px;
+    padding: 7px 13px;
+    border: 1px solid rgba(214, 154, 98, 0.32);
+    border-radius: 999px;
+    background: rgba(18, 16, 15, 0.9);
+    color: #d8b18c;
+    font-size: 0.7rem;
+    line-height: 1.25;
+}
+
+.status-localizacao-ponto {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #A66B3F;
+    box-shadow: 0 0 8px rgba(214, 154, 98, 0.65);
+}
+
+.status-localizacao-check {
+    display: none;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.seletor-localizacao-status.status-localizacao-confirmado {
+    border-color: rgba(102, 214, 162, 0.45);
+    background: rgba(102, 214, 162, 0.08);
+    color: #66D6A2;
+}
+
+.status-localizacao-confirmado .status-localizacao-ponto {
+    background: #66D6A2;
+    box-shadow: 0 0 9px rgba(102, 214, 162, 0.8);
+}
+
+.status-localizacao-confirmado .status-localizacao-check {
+    display: block;
+}
+
+/* Área do mapa */
+.mapa-contato {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    border: 1px solid rgba(214, 154, 98, 0.6);
+    border-radius: 22px;
+    background: #080807;
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(166, 107, 63, 0.18);
+}
+
+.mapa-aviso {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 24px;
+    background: rgba(8, 8, 7, 0.92);
+    color: #e7b77b;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Controles do MapLibre no tema escuro/bronze */
+.mapa-contato .maplibregl-ctrl-top-left { margin: 6px; }
+
+.mapa-contato .maplibregl-ctrl-group {
+    overflow: hidden;
+    border: 1px solid rgba(214, 154, 98, 0.35);
+    border-radius: 14px;
+    background: rgba(12, 10, 9, 0.92);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.mapa-contato .maplibregl-ctrl-group button {
+    width: 38px;
+    height: 38px;
+    background-color: transparent;
+}
+
+.mapa-contato .maplibregl-ctrl-group button + button {
+    border-top: 1px solid rgba(214, 154, 98, 0.22);
+}
+
+.mapa-contato .maplibregl-ctrl-group button:hover,
+.mapa-contato .maplibregl-ctrl-group button:focus-visible {
+    background-color: rgba(214, 154, 98, 0.16);
+}
+
+/* Os ícones do MapLibre são pretos: invertidos e tingidos de dourado. */
+.mapa-contato .maplibregl-ctrl-icon {
+    filter: invert(1) sepia(0.75) saturate(2.2) brightness(0.95);
+}
+
+.mapa-contato .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.mapa-contato .maplibregl-ctrl-attrib.maplibregl-compact,
+.mapa-contato .maplibregl-ctrl-attrib.maplibregl-compact-show {
+    background-color: rgba(8, 8, 7, 0.8);
+    border: 1px solid rgba(214, 154, 98, 0.25);
+    color: #b8956f;
+    font-size: 0.6rem;
+}
+
+.mapa-contato .maplibregl-ctrl-attrib a { color: #e7b77b; }
+
+.mapa-contato .maplibregl-ctrl-attrib-button,
+.mapa-contato .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button {
+    background-color: transparent;
+    filter: invert(1) sepia(0.75) saturate(2.2);
+}
+
+.mapa-contato .maplibregl-cooperative-gesture-screen {
+    background: rgba(8, 8, 7, 0.72);
+    font-size: 0.85rem;
+}
+
+/* Tela cheia: o mapa ocupa a tela toda, sem borda arredondada */
+.mapa-contato:fullscreen { height: 100%; border: 0; border-radius: 0; }
+.mapa-contato:-webkit-full-screen { height: 100%; border: 0; border-radius: 0; }
+
+/* Botão "3D" (alterna entre visão inclinada e plana) */
+.mapa-contato .controle-inclinacao {
+    color: #E7B77B;
+    font: 700 0.72rem/1 var(--fonte-texto);
+    cursor: pointer;
+}
+
+.mapa-contato .controle-inclinacao[aria-pressed="true"] { background-color: rgba(214, 154, 98, 0.2); }
+
+/* Balão da cafeteria */
+.mapa-contato .maplibregl-popup-content {
+    padding: 11px 15px;
+    border: 1px solid rgba(214, 154, 98, 0.45);
+    border-radius: 14px;
+    background: #12100F;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    color: #f1e3d3;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.mapa-contato .maplibregl-popup-content strong { color: #e7b77b; }
+
+.mapa-contato .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.mapa-contato .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.mapa-contato .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: #12100F; }
+.mapa-contato .maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.mapa-contato .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.mapa-contato .maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: #12100F; }
+.mapa-contato .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #12100F; }
+.mapa-contato .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #12100F; }
+
+/* ==========================================================================
+   Marcadores em bronze (maplibregl.Marker com element próprio).
+   Os tamanhos abaixo DEVEM ser iguais aos de MARCADORES em contato.js.
+   Os PNGs são recortados rente ao desenho, com fundo transparente (RGBA):
+     - cafeteria:   54 x 58 px, anchor "center" (= [27, 29])
+     - localização: 42 x 56 px, anchor "bottom" (= [21, 56], ponta do pino)
+   ========================================================================== */
+.mapa-contato .marcador-bronze {
+    /* NÃO definir position aqui: o MapLibre usa position: absolute nos marcadores
+       (.maplibregl-marker), que também serve de referência para os ::before. */
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.mapa-contato .marcador-bronze img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none; /* anula a regra global img { max-width: 100% } */
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
+.mapa-contato .marcador-bronze:focus-visible img {
+    filter: drop-shadow(0 0 6px #E7B77B) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
+.mapa-contato .marcador-cafeteria {
+    width: 54px;
+    height: 58px;
+}
+
+/* Halo dourado atrás da xícara */
+.mapa-contato .marcador-cafeteria::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 0;
+    width: 88px;
+    height: 88px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(231, 183, 123, 0.38) 0%, rgba(214, 154, 98, 0.12) 45%, transparent 70%);
+    pointer-events: none;
+}
+
+.mapa-contato .marcador-escolha {
+    width: 42px;
+    height: 56px;
+    cursor: grab;
+}
+
+.mapa-contato .marcador-escolha.arrastando { cursor: grabbing; }
+
+/* Anel luminoso no chão, centrado na ponta do pino */
+.mapa-contato .marcador-escolha::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    z-index: 0;
+    width: 36px;
+    height: 12px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(231, 183, 123, 0.85);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(214, 154, 98, 0.7), inset 0 0 6px rgba(214, 154, 98, 0.5);
+    pointer-events: none;
+    animation: pulso-marcador 2.4s ease-out infinite;
+}
+
+@keyframes pulso-marcador {
+    0%   { opacity: 1; transform: translateX(-50%) scale(0.8); }
+    100% { opacity: 0.25; transform: translateX(-50%) scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mapa-contato .marcador-escolha::before { animation: none; }
+}
+
+/* Rota até a cafeteria */
+.seletor-localizacao-rota {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 10px;
+}
+
+.seletor-localizacao-rota[hidden] { display: none; }
+
+.rota-resumo {
+    margin: 0;
+    color: #f1e3d3;
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.rota-modos {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid rgba(214, 154, 98, 0.3);
+    border-radius: 999px;
+    background: rgba(18, 16, 15, 0.9);
+}
+
+.rota-modo {
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #d8b18c;
+    font: 600 0.72rem var(--fonte-texto);
+    cursor: pointer;
+}
+
+.rota-modo[aria-pressed="true"] { background: var(--cafe); color: var(--branco); }
+
+.rota-modo:focus-visible { outline: 2px solid #E7B77B; outline-offset: 1px; }
+
+/* Carrinho que percorre a rota (deitado no chão do mapa) */
+.mapa-contato .carro-rota { width: 20px; height: 34px; pointer-events: none; }
+.mapa-contato .carro-rota svg { display: block; width: 100%; height: 100%; max-width: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)); }
+.mapa-contato .carro-rota.a-pe { width: 14px; height: 14px; border-radius: 50%; background: #E7B77B; box-shadow: 0 0 10px #D69A62; }
+
+/* Botões do rodapé: usam as classes do site (.botao-primario / .botao-secundario,
+   em global.css). Aqui só o layout específico do cartão do mapa. */
+.seletor-localizacao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.botao-mapa {
+    flex: 1 1 150px;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.botao-mapa svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.botao-mapa:focus-visible {
+    outline: 2px solid var(--branco);
+    outline-offset: 3px;
+}
+
+.botao-mapa:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+}
+
+/* Endereço escolhido */
+.localizacao-endereco {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border: 1px solid rgba(214, 154, 98, 0.18);
+    border-radius: 14px;
+    background: rgba(18, 16, 15, 0.85);
+}
+
+.localizacao-endereco-icone {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    fill: none;
+    stroke: #D69A62;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.localizacao-endereco strong,
+.localizacao-endereco small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.localizacao-endereco strong {
+    color: #f6ece0;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.localizacao-endereco small {
+    margin-top: 4px;
+    color: var(--bege);
+    font-size: 0.68rem;
+}
+
+.seletor-localizacao-ajuda,
+.seletor-localizacao-creditos {
+    margin: 10px 0 0;
+    color: var(--cinza-claro);
+    font-size: 0.68rem;
+    line-height: 1.5;
+}
+
+.seletor-localizacao-creditos {
+    text-align: right;
+    font-size: 0.62rem;
+    color: #8f7459;
+}
+
+@container (max-width: 430px) {
+    .seletor-localizacao-acoes { flex-direction: column; }
+    .botao-mapa { width: 100%; flex-basis: auto; }
+}
+
+@media (max-width: 520px) {
+    .seletor-localizacao { padding: 13px; border-radius: 22px; }
+    .mapa-contato { height: 240px; border-radius: 18px; }
+}
+
+/* Aviso de formulário demonstrativo e aviso de privacidade da localização */
+.contato-aviso-demo {
+    margin: -8px 0 22px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--cafe);
+    border-radius: 0 var(--raio-card) var(--raio-card) 0;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--bege);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.contato-aviso-demo strong { color: var(--branco); }
+
+.aviso-localizacao {
+    margin: 0 0 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--cafe);
+    border-radius: var(--raio-card);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--bege);
+    font-size: 0.74rem;
+    line-height: 1.55;
+}
+
+.aviso-localizacao[hidden] { display: none; }
+
+.aviso-localizacao h5 {
+    margin: 0 0 8px;
+    color: var(--branco);
+    font-size: 0.85rem;
+}
+
+.aviso-localizacao ul {
+    margin: 0 0 12px;
+    padding-left: 18px;
+}
+
+.aviso-localizacao li + li { margin-top: 4px; }
+
+.aviso-localizacao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
