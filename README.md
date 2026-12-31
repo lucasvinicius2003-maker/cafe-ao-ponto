@@ -1,5 +1,9 @@
 # ☕ Café ao Ponto
 
+## 🌐 Site publicado
+
+Acesse a demonstração online: **[Visitar o Café ao Ponto](https://cafeaoponto.infinityfreeapp.com/)**
+
 Site de uma **cafeteria artesanal fictícia**, feito em **PHP + MySQL (PDO) + JavaScript + HTML5 + CSS3**.
 
 > ⚠️ **Projeto demonstrativo de portfólio.** O "Café ao Ponto" **não é uma empresa real**: não há pedidos,
@@ -26,7 +30,7 @@ PHP 8.2+ · MySQL/MariaDB (PDO com *prepared statements*) · JavaScript puro · 
 
 ## Instalação local no XAMPP
 
-1. **Copie a pasta** do projeto para `C:\xampp\htdocs\cafe-ao-ponto` (use um nome sem espaços ou acentos).
+1. **Copie a pasta** do projeto para `C:\\xampp\\htdocs\\cafe-ao-ponto` (use um nome sem espaços ou acentos).
 2. Abra o painel do XAMPP e **inicie Apache e MySQL**.
 3. **Crie o banco:** abra `http://localhost/phpmyadmin/` → *Importar* → escolha `configuracao/banco_de_dados.sql`.
    (O arquivo pode ser importado de novo sem apagar dados.)
@@ -39,8 +43,8 @@ PHP 8.2+ · MySQL/MariaDB (PDO com *prepared statements*) · JavaScript puro · 
 6. **Crie o primeiro administrador pelo terminal** (não existe cadastro pelo navegador):
 
    ```bat
-   cd C:\xampp\htdocs\cafe-ao-ponto
-   C:\xampp\php\php.exe ferramentas\criar_primeiro_admin.php
+   cd C:\\xampp\\htdocs\\cafe-ao-ponto
+   C:\\xampp\\php\\php.exe ferramentas\\criar_primeiro_admin.php
    ```
 
    O script pede nome, e-mail e senha (mínimo de **12 caracteres**; a senha não aparece na tela e não fica salva em arquivo).
@@ -76,7 +80,7 @@ Considere-a **comprometida**: no Google Cloud Console (*APIs e serviços → Cre
 - PDO com *prepared statements* reais; usuário do banco com **menor privilégio**; `root` é recusado em produção.
 - Credenciais **fora do código** (`.env`), erros **sem detalhes ao visitante** (log em `logs/`).
 - Cabeçalhos: CSP, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP e HSTS opcional.
-- `.htaccess` bloqueia `.env`, `.sql`, `.md`, `.map`, logs e as pastas internas.
+- `.htaccess` bloqueia `.env`, `.sql`, `.md`, logs e as pastas internas.
 - Blog sem `innerHTML` com conteúdo externo; links/imagens externas só `https`; fontes hospedadas localmente.
 
 Para relatar vulnerabilidades de segurança, consulte **`SECURITY.md`**.
